@@ -47,6 +47,9 @@ https://github.com/sonu633/HarvestIQ/blob/main/HARVESTIQ.docx
 # CLICK LINK BELOW -> Click view -> Download in File
 https://github.com/sonu633/HarvestIQ/blob/main/Technical%20doccumnet%20copy.docx
 
+
+
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/file_00000000b16882a7a7aee848e0ad2331.png)
 # Set up technologies
 Click Link Below 👇 
 
