@@ -49,7 +49,7 @@ https://github.com/sonu633/HarvestIQ/blob/main/Technical%20doccumnet%20copy.docx
 
 
 
-![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/file_00000000b16882a7a7aee848e0ad2331.png)
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/file_0000000000d4820b91fd1c97903bb539.png)
 # Set up technologies
 Click Link Below 👇 
 
