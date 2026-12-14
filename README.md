@@ -5,7 +5,7 @@ HarvestIQ is an agricultural data analytics platform that processes 12 months of
 
 ## Project Dashboard
 
-![HarvestIQ Dashboard](harvestiq-dashboard.png)
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/file_00000000b16882a7a7aee848e0ad2331.png)
 
 # HarvestIQ-Phase-1/
 │
