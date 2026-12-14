@@ -46,3 +46,7 @@ https://github.com/sonu633/HarvestIQ/blob/main/HARVESTIQ.docx
 # Prepare the technical design document.
 # CLICK LINK BELOW -> Click view -> Download in File
 https://github.com/sonu633/HarvestIQ/blob/main/Technical%20doccumnet%20copy.docx
+
+# Set up technologies
+Click Link Below 👇 
+https://www.kaggle.com/code/sonubit/all-important-tools
