@@ -40,4 +40,5 @@ HarvestIQ is an agricultural data analytics platform that processes 12 months of
 └── .gitignore
 
 # Prepare client questions.
+# CLICK LINK BELOW -> Click view -> Download in File
 https://github.com/sonu633/HarvestIQ/blob/main/HARVESTIQ.docx
