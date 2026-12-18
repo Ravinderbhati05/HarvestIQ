@@ -1,0 +1,13 @@
+source_file,accepted,duplicate,test_row,raw_rows,reconciled_ok
+KHAGS_pattis_2025_12.csv,11,5,1,17,True
+KHAGS_pattis_2026_01.csv,7,5,0,12,True
+KHAGS_pattis_2026_02.csv,3,7,2,12,True
+KHAGS_pattis_2026_03.csv,4,5,1,10,True
+KHAGS_pattis_2026_04.csv,3,8,1,12,True
+KHAGS_pattis_2026_05.csv,4,2,2,8,True
+KHAGS_pattis_2026_06.csv,39,2,0,41,True
+KHAGS_pattis_2026_07.csv,390,2,0,392,True
+KHAGS_pattis_2026_08.csv,408,4,1,413,True
+KHAGS_pattis_2026_09.csv,374,4,0,378,True
+KHAGS_pattis_2026_10.csv,201,4,1,206,True
+KHAGS_pattis_2026_11.csv,48,6,0,54,True
