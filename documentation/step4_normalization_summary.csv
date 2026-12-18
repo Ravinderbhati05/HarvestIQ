@@ -1,0 +1,2 @@
+total_rows,masked_mobile_non_null,freight_parsed_non_null,freight_pct_rows,commission_parsed_non_null,commission_pct_rows,distinct_unit_clean,reconciled_with_step2
+1555,97,849,0,877,604,3,1
