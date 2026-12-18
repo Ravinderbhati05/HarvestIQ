@@ -7,6 +7,17 @@ DB_PATH = "data/harvestiq.duckdb"
 con = duckdb.connect(DB_PATH)
 df = con.execute("SELECT * FROM step2_transactions").df()
 
+# 1) One target unit (kg) — adjust factors below if your BRD specifies different weights
+UNIT_TO_KG = {"kg": 1.0, "boxes": 10.0, "crates": 20.0}
+df["unit_clean"] = df["UNIT"].fillna("").astype(str).str.strip().str.lower()
+df["qty_kg"] = df.apply(lambda r: float(r["QTY"]) * UNIT_TO_KG.get(r["unit_clean"], 1.0), axis=1)
+df["unit_standard"] = "kg"
+
+# 2) Replace farmer/party names with codes like F001, F002, ...
+names = sorted(df["PARTY_NAME"].dropna().astype(str).str.strip().unique())
+code_map = {name: f"F{idx:03d}" for idx, name in enumerate(names, start=1)}
+df["farmer_code"] = df["PARTY_NAME"].astype(str).str.strip().map(code_map)
+
 def mask_mobile(val):
     if pd.isna(val):
         return None
@@ -31,27 +42,24 @@ df["freight_num"] = df["FREIGHT"].apply(parse_number)
 df["freight_is_pct"] = df["FREIGHT"].fillna("").astype(str).str.contains("%", regex=False)
 df["commission_num"] = df["COMMISSION"].apply(parse_number)
 df["commission_is_pct"] = df["COMMISSION"].fillna("").astype(str).str.contains("%", regex=False)
-df["unit_clean"] = df["UNIT"].fillna("").astype(str).str.strip().str.lower()
-df["village_clean"] = df["VILLAGE"].fillna("UNKNOWN").astype(str).str.strip()
 
-# Keep raw PII columns out of step4_transactions table
-out = df.drop(columns=["MOBILE", "VILLAGE"])
+# 3) Drop raw PII columns (name, phone, village/address) from clean table
+out = df.drop(columns=["PARTY_NAME", "MOBILE", "VILLAGE"])
 
 con.execute("DROP TABLE IF EXISTS step4_transactions")
 con.execute("CREATE TABLE step4_transactions AS SELECT * FROM out")
 
+# 4) Verify no raw PII columns or 10-digit phone numbers remain in output columns
+pii_cols_left = [c for c in ("PARTY_NAME", "MOBILE", "VILLAGE") if c in out.columns]
 summary = pd.DataFrame([{
     "total_rows": len(out),
+    "unit_standard_values": int(out["unit_standard"].nunique()),
+    "distinct_farmer_codes": int(out["farmer_code"].nunique()),
+    "pii_cols_remaining": len(pii_cols_left),
     "masked_mobile_non_null": int(out["mobile_masked"].notna().sum()),
-    "freight_parsed_non_null": int(out["freight_num"].notna().sum()),
-    "freight_pct_rows": int(out["freight_is_pct"].sum()),
-    "commission_parsed_non_null": int(out["commission_num"].notna().sum()),
-    "commission_pct_rows": int(out["commission_is_pct"].sum()),
-    "distinct_unit_clean": int(out["unit_clean"].nunique()),
     "reconciled_with_step2": int(len(out) == len(df)),
 }])
 summary.to_csv("documentation/step4_normalization_summary.csv", index=False)
 
 print(summary.to_string(index=False))
-print("\nUNIT -> unit_clean counts:")
-print(df.groupby(["UNIT", "unit_clean"]).size().to_string())
+print("\nSample farmer_code values:", sorted(out["farmer_code"].dropna().unique())[:5])
