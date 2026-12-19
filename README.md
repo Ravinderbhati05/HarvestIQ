@@ -77,3 +77,5 @@ harvestiq-phase1/
 └── requirements.txt
 
 # Clean the market data
+
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/file_0000000000d4820b91fd1c97903bb539.png)
