@@ -83,6 +83,6 @@ Define each measure only once.
 │
 ├── https://github.com/sonu633/HarvestIQ/blob/main/README.md
 # Calculate client measures
-![HarvestIQ Dashboard]()
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/Screenshot_2026-12-19-13-28-55-75_96b26121e545231a3c569311a54cda96.jpg)
 
 
