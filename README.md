@@ -62,7 +62,7 @@ harvestiq-phase1/
 │
 ├── data/
 │   ├── raw/
-│   │   └── agmarknet_market_data.csv
+│   │   └── https://github.com/sonu633/HarvestIQ/blob/main/Market_Wise_Price_Arrival_19-12-2026_08-45-13_AM.csv
 │   │
 │   ├── processed/
 │   │   └── clean_market_data.parquet
