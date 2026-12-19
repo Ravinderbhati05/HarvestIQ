@@ -79,7 +79,8 @@ Define each measure only once.
 │   └── https://github.com/sonu633/HarvestIQ/commit/3af26b559911910fcf13b3501fd8883098be0fe3
 │
 ├── sql/
-│   └── 
+│   └── clean_market_data.sql
+     
 │
 ├── https://github.com/sonu633/HarvestIQ/blob/main/README.md
 # Calculate client measures
