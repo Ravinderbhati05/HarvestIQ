@@ -82,5 +82,5 @@ Define each measure only once.
 │   └── 
 │
 ├── https://github.com/sonu633/HarvestIQ/blob/main/README.md
-└── requirements.txt
+# Calculate client measures
 
