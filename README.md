@@ -54,3 +54,25 @@ https://github.com/sonu633/HarvestIQ/blob/main/Technical%20doccumnet%20copy.docx
 Click Link Below 👇 
 
 https://www.kaggle.com/code/sonubit/all-important-tools
+
+
+#  Structure of Process
+
+harvestiq-phase1/
+│
+├── data/
+│   ├── raw/
+│   │   └── agmarknet_market_data.csv
+│   │
+│   ├── processed/
+│   │   └── clean_market_data.parquet
+│
+├── docs/
+│   └── data_source_note.md
+│
+├── sql/
+│   └── clean_market_data.sql
+│
+├── README.md
+└── requirements.txt
+
