@@ -76,3 +76,4 @@ harvestiq-phase1/
 ├── README.md
 └── requirements.txt
 
+# Clean the market data
