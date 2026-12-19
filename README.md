@@ -65,13 +65,20 @@ harvestiq-phase1/
 │   │   └── https://github.com/sonu633/HarvestIQ/blob/main/Market_Wise_Price_Arrival_19-12-2026_08-45-13_AM.csv
 │   │
 │   ├── processed/
-│   │   └── clean_market_data.parquet
+│   │   └── Clean the market data
+             Remove duplicate records by setting them aside with a documented reason.
+Identify missing values.
+Check date formats.
+Ensure the commodity name is consistent.
+Ensure quantity units are consistent.
+Record missing market days.
+Define each measure only once.
 │
 ├── docs/
 │   └── https://github.com/sonu633/HarvestIQ/commit/3af26b559911910fcf13b3501fd8883098be0fe3
 │
 ├── sql/
-│   └── clean_market_data.sql
+│   └── 
 │
 ├── README.md
 └── requirements.txt
