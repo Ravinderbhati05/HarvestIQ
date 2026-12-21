@@ -54,3 +54,36 @@ https://github.com/sonu633/HarvestIQ/blob/main/Technical%20doccumnet%20copy.docx
 Click Link Below 👇 
 
 https://www.kaggle.com/code/sonubit/all-important-tools
+
+
+#  Structure of Process
+
+harvestiq-phase1/
+│
+├── data/
+│   ├── raw/
+│   │   └── https://github.com/sonu633/HarvestIQ/blob/main/Market_Wise_Price_Arrival_19-12-2026_08-45-13_AM.csv
+│   │
+│   ├── processed/
+│   │   └── Clean the market data
+            ![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/Screenshot_2026-12-19-12-39-01-72_96b26121e545231a3c569311a54cda96.jpg)
+             Remove duplicate records by setting them aside with a documented reason.
+Identify missing values.
+Check date formats.
+Ensure the commodity name is consistent.
+Ensure quantity units are consistent.
+Record missing market days.
+Define each measure only once.
+│
+├── docs/
+│   └── https://github.com/sonu633/HarvestIQ/commit/3af26b559911910fcf13b3501fd8883098be0fe3
+│
+├── sql/
+│   └── clean_market_data.sql
+     
+│
+├── https://github.com/sonu633/HarvestIQ/blob/main/README.md
+# Calculate client measures
+![HarvestIQ Dashboard](https://github.com/sonu633/HarvestIQ/blob/main/Screenshot_2026-12-19-13-28-55-75_96b26121e545231a3c569311a54cda96.jpg)
+
+
