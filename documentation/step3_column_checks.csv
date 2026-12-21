@@ -1,6 +1,6 @@
 column_name,dtype,total_rows,null_count,empty_str_count,distinct_count,min_val,max_val,neg_count,zero_count
 TXN_NO,str,1555,0,0,1496,,,,
-TXN_DATE,str,1555,0,0,548,,,,
+TXN_DATE,str,1555,0,0,486,,,,
 TYPE,str,1555,0,0,5,,,,
 PARTY_CODE,str,1555,62,0,96,,,,
 PARTY_NAME,str,1555,0,0,83,,,,
@@ -22,4 +22,4 @@ raw_row_number,int64,1555,0,0,413,,,,
 disposition,str,1555,0,0,3,,,,
 disposition_reason,str,1555,0,0,3,,,,
 step2_label,str,1555,0,0,3,,,,
-step2_reason,str,1555,0,0,128,,,,
+step2_reason,str,1555,0,0,8,,,,

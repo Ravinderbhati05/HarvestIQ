@@ -15,7 +15,7 @@ def validate_transactions(
     df: pd.DataFrame,
     required_columns: list[str] | None = None,
     id_column: str | None = None,
-    test_keywords: tuple[str, ...] = ("test", "sample", "dummy", "sandbox"),
+    test_keywords: tuple[str, ...] = ("test", "sample", "dummy", "sandbox", "demo"),
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Validate rows, assign dispositions, and return (validated_df, reconciliation_df)."""
     out = df.copy()
@@ -91,3 +91,66 @@ def save_validated_to_duckdb(
 
         con.register("rec_df", reconciliation_df)
         con.execute("CREATE OR REPLACE TABLE reconciliation_summary AS SELECT * FROM rec_df")
+
+
+if __name__ == "__main__":
+
+    DB_PATH = "data/harvestiq.duckdb"
+
+    REQUIRED_COLUMNS = [
+        "TXN_NO",
+        "TXN_DATE",
+        "TYPE",
+        "PARTY_CODE",
+        "PARTY_NAME",
+        "MOBILE",
+        "VILLAGE",
+        "VARIETY",
+        "GRADE",
+        "QTY",
+        "UNIT",
+        "RATE",
+        "AMOUNT",
+        "MARKET",
+        "PAY_DATE",
+        "REMARKS",
+        "FREIGHT",
+        "COMMISSION",
+        "source_file",
+        "raw_row_number"
+    ]
+
+    print("Reading raw transactions...")
+
+    with duckdb.connect(DB_PATH, read_only=True) as con:
+        df = con.execute(
+            "SELECT * FROM raw_transactions"
+        ).fetchdf()
+
+    print(f"Total raw rows: {len(df)}")
+
+    print("Running validation...")
+
+    validated_df, reconciliation_df = validate_transactions(
+        df,
+        required_columns=REQUIRED_COLUMNS
+    )
+
+    save_validated_to_duckdb(
+        validated_df,
+        reconciliation_df,
+        DB_PATH
+    )
+
+    print("\nVALIDATION COMPLETED")
+    print(f"Total rows: {len(validated_df)}")
+
+    print("\nDisposition summary:")
+    print(validated_df["disposition"].value_counts().to_string())
+
+    print("\nReconciliation:")
+    print(reconciliation_df.to_string(index=False))
+
+    print("\nSaved tables:")
+    print("- validated_transactions")
+    print("- reconciliation_summary")

@@ -1,2 +1,2 @@
-total_rows,unit_standard_values,distinct_farmer_codes,pii_cols_remaining,masked_mobile_non_null,reconciled_with_step2
-1555,1,83,0,97,1
+total_rows,unit_standard_values,distinct_party_codes,pii_cols_remaining,party_code_non_null,reconciled_with_step2
+1387,1,56,0,1387,1

@@ -1,13 +1,35 @@
-source_file,loaded,loaded with stated correction,set aside with a written reason,total_rows
-KHAGS_pattis_2025_12.csv,9,2,6,17
-KHAGS_pattis_2026_01.csv,6,1,5,12
-KHAGS_pattis_2026_02.csv,3,0,9,12
-KHAGS_pattis_2026_03.csv,4,0,6,10
-KHAGS_pattis_2026_04.csv,3,0,9,12
-KHAGS_pattis_2026_05.csv,4,0,4,8
-KHAGS_pattis_2026_06.csv,35,4,2,41
-KHAGS_pattis_2026_07.csv,329,61,2,392
-KHAGS_pattis_2026_08.csv,343,65,5,413
-KHAGS_pattis_2026_09.csv,317,57,4,378
-KHAGS_pattis_2026_10.csv,172,29,5,206
-KHAGS_pattis_2026_11.csv,41,7,6,54
+source_file,step2_label,rows
+KHAGS_pattis_2025_12.csv,loaded,8
+KHAGS_pattis_2025_12.csv,loaded with stated correction,2
+KHAGS_pattis_2025_12.csv,set aside with a written reason,7
+KHAGS_pattis_2026_01.csv,loaded,6
+KHAGS_pattis_2026_01.csv,loaded with stated correction,1
+KHAGS_pattis_2026_01.csv,set aside with a written reason,5
+KHAGS_pattis_2026_02.csv,loaded,3
+KHAGS_pattis_2026_02.csv,loaded with stated correction,1
+KHAGS_pattis_2026_02.csv,set aside with a written reason,8
+KHAGS_pattis_2026_03.csv,loaded,4
+KHAGS_pattis_2026_03.csv,set aside with a written reason,6
+KHAGS_pattis_2026_04.csv,loaded,3
+KHAGS_pattis_2026_04.csv,loaded with stated correction,1
+KHAGS_pattis_2026_04.csv,set aside with a written reason,8
+KHAGS_pattis_2026_05.csv,loaded,4
+KHAGS_pattis_2026_05.csv,set aside with a written reason,4
+KHAGS_pattis_2026_06.csv,loaded,34
+KHAGS_pattis_2026_06.csv,loaded with stated correction,4
+KHAGS_pattis_2026_06.csv,set aside with a written reason,3
+KHAGS_pattis_2026_07.csv,loaded,307
+KHAGS_pattis_2026_07.csv,loaded with stated correction,58
+KHAGS_pattis_2026_07.csv,set aside with a written reason,27
+KHAGS_pattis_2026_08.csv,loaded,318
+KHAGS_pattis_2026_08.csv,loaded with stated correction,58
+KHAGS_pattis_2026_08.csv,set aside with a written reason,37
+KHAGS_pattis_2026_09.csv,loaded,288
+KHAGS_pattis_2026_09.csv,loaded with stated correction,53
+KHAGS_pattis_2026_09.csv,set aside with a written reason,37
+KHAGS_pattis_2026_10.csv,loaded,161
+KHAGS_pattis_2026_10.csv,loaded with stated correction,28
+KHAGS_pattis_2026_10.csv,set aside with a written reason,17
+KHAGS_pattis_2026_11.csv,loaded,39
+KHAGS_pattis_2026_11.csv,loaded with stated correction,6
+KHAGS_pattis_2026_11.csv,set aside with a written reason,9

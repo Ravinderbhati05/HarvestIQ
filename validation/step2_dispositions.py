@@ -3,7 +3,7 @@ import duckdb
 import pandas as pd
 
 DB_PATH = "data/harvestiq.duckdb"
-TEST_KEYWORDS = ("test", "sample", "dummy", "sandbox")
+TEST_KEYWORDS = ("test", "sample", "dummy", "sandbox", "demo")
 
 con = duckdb.connect(DB_PATH)
 df = con.execute("SELECT * FROM validated_transactions").df()
@@ -19,38 +19,58 @@ def find_test_match(row):
         low = val.lower()
         for kw in TEST_KEYWORDS:
             if kw in low:
-                return f"{col}='{val}' (matched '{kw}')"
+                return f"{col} matched keyword '{kw}'"
     return None
+
+REQUIRED_COLUMNS = [
+    "TXN_NO", "TXN_DATE", "TYPE", "PARTY_CODE",
+    "VARIETY", "GRADE", "QTY", "UNIT",
+    "RATE", "AMOUNT", "MARKET"
+]
 
 def classify_row(row):
     disp = row.get("disposition", "")
+
     if disp == "duplicate":
-        txn = row.get("TXN_NO", "unknown")
-        src = row.get("source_file", "unknown")
         return (
             "set aside with a written reason",
-            f"Duplicate record for TXN_NO={txn} in {src}; retained first occurrence only."
+            "Duplicate candidate; requires review."
         )
+
     if disp == "test_row":
         hit = find_test_match(row)
         return (
             "set aside with a written reason",
-            f"Flagged by test-keyword filter: {hit or 'matched_test_keyword'}."
+            f"Test-row candidate: {hit or 'matched test keyword'}."
+        )
+
+    missing = [
+        col for col in REQUIRED_COLUMNS
+        if pd.isna(row.get(col)) or str(row.get(col)).strip() == ""
+    ]
+
+    if missing:
+        return (
+            "set aside with a written reason",
+            "Missing required fields: " + ", ".join(missing)
         )
 
     notes = []
     txn_date = str(row.get("TXN_DATE", "")).strip()
+
     if txn_date and re.match(r"^\d{2}-[A-Za-z]{3}-\d{2}$", txn_date):
-        notes.append(f"standardized TXN_DATE format from '{txn_date}' to DD-MM-YYYY")
+        notes.append("TXN_DATE format requires standardization")
+
     for col in text_cols:
         val = row.get(col)
         if pd.notna(val) and isinstance(val, str) and val != val.strip():
-            notes.append(f"trimmed whitespace in {col}")
+            notes.append(f"Whitespace correction in {col}")
             break
 
     if notes:
         return "loaded with stated correction", "; ".join(notes)
-    return "loaded", "Clean unique record passing all required-field checks."
+
+    return "loaded", "Required fields present; no correction recorded."
 
 results = df.apply(classify_row, axis=1)
 df["step2_label"] = [r[0] for r in results]
